@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Furni | Crafting your Dream Heaven</title>
+  <meta name="description" content="Furni - a leading furniture company that designs furniture for your beloved ones.">
+
+  <!-- Fonts: Inter (logo, headings, buttons) + Fira Sans (nav, body, product names) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+
+  <!-- ===================== PRELOADER ===================== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <span class="preloader__text">FURNI</span>
+  </div>
+
+  <!-- ===================== SVG ICON SPRITE ===================== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.6l2.55 5.2 5.75.85-4.15 4.05.98 5.7L12 16.7l-5.13 2.7.98-5.7L3.7 9.65l5.75-.85L12 3.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-price" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="i-relevance" viewBox="0 0 24 24"><path d="M5 7h14M5 12h10M5 17h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-chair" viewBox="0 0 24 24"><path d="M8 4h8l-1 8H9L8 4zM7 12h10v3H7zM8.5 15l-1 5M15.5 15l1 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-dresser" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 11.5h16M10.5 8.2h3M10.5 14.8h3M6.5 18v2M17.5 18v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+      <symbol id="i-rug" viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 10h17M3.5 14h17M3.5 5.5v1.5M6.5 5.5v1.5M9.5 5.5v1.5M12.5 5.5v1.5M15.5 5.5v1.5M18.5 5.5v1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-table" viewBox="0 0 24 24"><path d="M3.5 8.5h17M5 8.5v10M19 8.5v10M8 8.5v5M16 8.5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+      <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M5.5 11V8.5a2 2 0 012-2h9a2 2 0 012 2V11M3.5 12.5a1.8 1.8 0 013.6 0V14h9.8v-1.5a1.8 1.8 0 013.6 0V17H3.5v-4.5zM6 17v2M18 17v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-outdoor" viewBox="0 0 24 24"><path d="M12 3.5l7 8.5h-3.5l4 5H4.5l4-5H5l7-8.5zM12 17v3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header is-overlay" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="logo" href="#/" aria-label="Furni home">
+        <img class="logo__dark" src="images/logo-dark.png" alt="furni" width="90" height="32">
+        <img class="logo__light" src="images/logo-light.png" alt="" width="90" height="32">
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li class="nav__item has-dropdown">
+            <button class="nav__link nav__link--btn" type="button" aria-haspopup="true" aria-expanded="false" id="collectionsBtn">Collections</button>
+            <ul class="dropdown" id="collectionsMenu">
+              <li><a href="#/products" data-category="Chair">Chair</a></li>
+              <li><a href="#/products" data-category="Table">Tables</a></li>
+              <li><a href="#/products" data-category="Sofas">Sofas</a></li>
+              <li><a href="#/products" data-category="Dresser">Dressers</a></li>
+              <li><a href="#/products" data-category="Rug">Rugs</a></li>
+              <li><a href="#/products" data-category="Out Door">Outdoor</a></li>
+            </ul>
+          </li>
+          <li class="nav__item"><a class="nav__link" href="#/products" data-category="Chair" data-clearance>Clearance</a></li>
+          <li class="nav__item"><a class="nav__link" href="#about" data-scroll="about">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button class="cart-btn" type="button" id="cartOpen" aria-label="Open cart">
+          <img class="cart-btn__dark" src="images/cart-icon.png" alt="" width="24" height="24">
+          <img class="cart-btn__light" src="images/cart-icon-light.png" alt="" width="24" height="24">
+        </button>
+        <span class="lang" aria-label="Language">EN</span>
+        <a class="btn btn--contact" href="#contact" data-scroll="siteFooter">
+          <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+          <span>Contact Us</span>
+        </a>
+        <button class="burger" type="button" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== HOME ===================== -->
+    <section class="view" id="view-home" data-view="home">
+
+      <!-- Hero -->
+      <div class="hero">
+        <img class="hero__img" src="images/hero.jpg" alt="Living room with two leather armchairs and warm wood tones">
+        <div class="hero__shade" aria-hidden="true"></div>
+        <div class="hero__content">
+          <span class="hero__pill">2023 Spring Sale</span>
+          <h1 class="hero__title">Crafting your<br>Dream Heaven</h1>
+        </div>
+      </div>
+
+      <!-- Product teaser -->
+      <section class="teaser container" aria-labelledby="teaserTitle">
+        <div class="teaser__head">
+          <h2 class="section-title" id="teaserTitle">Discover Unparalleled<br>Furniture Desings</h2>
+          <div class="teaser__filters-wrap">
+            <span class="dot" aria-hidden="true"></span>
+            <div class="pills" id="homeFilters" role="group" aria-label="Filter products">
+              <button class="pill is-active" type="button" data-filter="all">All products</button>
+              <button class="pill" type="button" data-filter="bedroom">Bedroom</button>
+              <button class="pill" type="button" data-filter="outdoor">Outdoor</button>
+              <button class="pill" type="button" data-filter="living">Living Room</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3" id="homeGrid">
+          <article class="card" data-tags="bedroom living">
+            <a class="card__media" href="#/product" aria-label="Product Name">
+              <img src="images/chair-wood.jpg" alt="Wooden chair beside a stone stool" style="--pos:91.5% 50%" loading="lazy">
+            </a>
+            <h3 class="card__name">Product Name</h3>
+            <p class="card__price">Price</p>
+          </article>
+          <article class="card" data-tags="living outdoor">
+            <a class="card__media" href="#/product" aria-label="Product Name">
+              <img src="images/kitchen.jpg" alt="Two orange bar stools at a kitchen island" style="--pos:50% 50%" loading="lazy">
+            </a>
+            <h3 class="card__name">Product Name</h3>
+            <p class="card__price">Price</p>
+          </article>
+          <article class="card" data-tags="bedroom outdoor">
+            <a class="card__media" href="#/product" aria-label="Product Name">
+              <img src="images/chair-cream.jpg" alt="Cream stone-look chair" style="--pos:50% 50%" loading="lazy">
+            </a>
+            <h3 class="card__name">Product Name</h3>
+            <p class="card__price">Price</p>
+          </article>
+        </div>
+        <p class="empty-note" id="homeEmpty" hidden>No products in this category yet.</p>
+      </section>
+
+      <!-- About -->
+      <section class="about container" id="about" aria-labelledby="aboutTitle">
+        <div class="about__banner">
+          <img src="images/bedroom.jpg" alt="Calm bedroom with a low wooden bed and a fireplace" loading="lazy">
+          <div class="about__card">
+            <h2 id="aboutTitle">About Furni</h2>
+            <p>WE are a leading Furniture Company that designs furnitures for your beloved ones</p>
+            <a class="btn btn--light" href="#contact" data-scroll="siteFooter">
+              <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+              <span>Contact</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===================== PRODUCT LIST ===================== -->
+    <section class="view" id="view-list" data-view="list" hidden>
+      <div class="container">
+        <div class="banner banner--list">
+          <img src="images/list-banner.jpg" alt="" aria-hidden="true">
+          <h1 id="listTitle">All Furni Charis</h1>
+        </div>
+
+        <div class="list-toolbar">
+          <p class="list-toolbar__count">Showing 112 result</p>
+          <div class="list-toolbar__sort" role="group" aria-label="Sort products">
+            <span class="list-toolbar__label">Short By:</span>
+            <button class="chip-btn" type="button" data-sort="date" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Date</button>
+            <button class="chip-btn" type="button" data-sort="price" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-price"/></svg>Price</button>
+            <button class="chip-btn" type="button" data-sort="relevance" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-relevance"/></svg>Relevance</button>
+          </div>
+          <button class="chip-btn chip-btn--reset" type="button" id="resetFilters">Reset Filters</button>
+        </div>
+
+        <div class="list-layout">
+          <aside class="sidebar" aria-label="Categories">
+            <ul class="sidebar__list" id="categoryList">
+              <li><button class="side-btn is-active" type="button" data-category="Chair"><svg class="icon" aria-hidden="true"><use href="#i-chair"/></svg>Chair</button></li>
+              <li><button class="side-btn" type="button" data-category="Dresser"><svg class="icon" aria-hidden="true"><use href="#i-dresser"/></svg>Dresser</button></li>
+              <li><button class="side-btn" type="button" data-category="Rug"><svg class="icon" aria-hidden="true"><use href="#i-rug"/></svg>Rug</button></li>
+              <li><button class="side-btn" type="button" data-category="Table"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg>Table</button></li>
+              <li><button class="side-btn" type="button" data-category="Sofas"><svg class="icon" aria-hidden="true"><use href="#i-sofa"/></svg>Sofas</button></li>
+              <li><button class="side-btn" type="button" data-category="Out Door"><svg class="icon" aria-hidden="true"><use href="#i-outdoor"/></svg>Out Door</button></li>
+            </ul>
+          </aside>
+
+          <div class="list-grid-wrap">
+            <div class="list-grid" id="listGrid">
+              <!-- Cards: data-date / data-price / data-rank drive the sort buttons -->
+              <article class="card" data-cat="Chair" data-date="11" data-price="110" data-rank="1">
+                <a class="card__media" href="#/product" aria-label="Product Name"><img src="images/chair-cream.jpg" alt="Cream chair" loading="lazy"></a>
+                <h3 class="card__name">Product Name</h3><p class="card__price">Price</p>
+              </article>
+              <article class="card card--out" data-cat="Chair" data-date="10" data-price="100" data-rank="2">
+                <a class="card__media" href="#/product" aria-label="Product Name - out of stock">
+                  <img src="images/chair-cream.jpg" alt="Cream chair" loading="lazy">
+                  <span class="ticker" aria-hidden="true"><span class="ticker__track"><span>Out of Stock . Out of Stock . Out of Stock . Out of Stock . </span><span>Out of Stock . Out of Stock . Out of Stock . Out of Stock . </span></span></span>
+                </a>
+                <h3 class="card__name">Product Name</h3><p class="card__price">Price</p>
+                <span class="sr-only">Out of stock</span>
+              </article>
+              <article class="card card--sale" data-cat="Chair" data-date="9" data-price="90" data-rank="3">
+                <a class="card__media" href="#/product" aria-label="Product Name - on sale">
+                  <img src="images/chair-cream.jpg" alt="Cream chair" loading="lazy">
+                  <span class="badge-sale"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>On Sale</span>
+                </a>
+                <h3 class="card__name">Product Name</h3>
+                <p class="card__price"><s class="card__old">Old Price</s> <span>New Price</span></p>
+              </article>
+              <article class="card" data-cat="Chair" data-date="8" data-price="80" data-rank="4">
+                <a class="card__media" href="#/product" aria-label="Product Name"><img src="images/chair-cream.jpg" alt="Cream chair" loading="lazy"></a>
+                <h3 class="card__name">Product Name</h3><p class="card__price">Price</p>
+              </article>
+              <article class="card" data-cat="Chair" data-date="7" data-price="70" data-rank="5">
+                <a class="card__media" href="#/product" aria-label="Product Name"><img src="images/chair-cream.jpg" alt="Cream chair" loading="lazy"></a>
+                <h3 class="card__name">Product Name</h3><p class="card__price">Price</p>
+              </article>
+              <article class="card" data-cat="Chair" data-date="6" data-price="60" data-rank="6">
+                <a class="card__media" href="#/product" aria-label="Product Name"><img src="images/chair-cream.jpg" alt="Cream chair" loading="lazy"></a>
+                <h3 class="card__name">Product Name</h3><p class="card__price">Price</p>
+              </article>
+              <article class="card" data-cat="Chair" data-date="5" data-price="50" data-rank="7">
+                <a class="card__media" href="#/product" aria-label="Product Name"><img src="images/chair-cream.jpg" alt="Cream chair" loading="lazy"></a>
+                <h3 class="card__name">Product Name</h3><p class="card__price">Price</p>
+              </article>
+              <article class="card" data-cat="Chair" data-date="4" data-price="40" data-rank="8">
+                <a class="card__media" href="#/product" aria-label="Product Name"><img src="images/chair-cream.jpg" alt="Cream chair" loading="lazy"></a>
+                <h3 class="card__name">Product Name</h3><p class="card__price">Price</p>
+              </article>
+              <article class="card" data-cat="Chair" data-date="3" data-price="30" data-rank="9">
+                <a class="card__media" href="#/product" aria-label="Product Name"><img src="images/chair-cream.jpg" alt="Cream chair" loading="lazy"></a>
+                <h3 class="card__name">Product Name</h3><p class="card__price">Price</p>
+              </article>
+              <article class="card" data-cat="Chair" data-date="2" data-price="20" data-rank="10">
+                <a class="card__media" href="#/product" aria-label="Product Name"><img src="images/chair-cream.jpg" alt="Cream chair" loading="lazy"></a>
+                <h3 class="card__name">Product Name</h3><p class="card__price">Price</p>
+              </article>
+              <article class="card" data-cat="Chair" data-date="1" data-price="10" data-rank="11">
+                <a class="card__media" href="#/product" aria-label="Product Name"><img src="images/chair-cream.jpg" alt="Cream chair" loading="lazy"></a>
+                <h3 class="card__name">Product Name</h3><p class="card__price">Price</p>
+              </article>
+            </div>
+            <p class="empty-note" id="listEmpty" hidden>No products in this category yet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRODUCT DETAIL ===================== -->
+    <section class="view" id="view-detail" data-view="detail" hidden>
+      <div class="container detail">
+        <div class="detail__info">
+          <span class="crumbs" aria-hidden="true"><i></i><i></i><i></i></span>
+          <a class="back-link" href="#/products"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back to list</a>
+
+          <h1 class="detail__title">The Seagal Chair</h1>
+          <p class="detail__desc">Designed for ultimate support and style, this chair features a sleek, modern design with a contoured seat and breathable fabric. Perfect for home or office use, it offers superior comfort with adjustable height and lumbar support.</p>
+
+          <div class="option-row">
+            <span class="option-row__label">Color :</span>
+            <div class="swatches" id="swatches" role="radiogroup" aria-label="Color">
+              <button class="swatch swatch--green is-active" type="button" role="radio" aria-checked="true" data-color="Green">Green</button>
+              <button class="swatch swatch--pink" type="button" role="radio" aria-checked="false" data-color="Pink">Pink</button>
+              <button class="swatch swatch--camel" type="button" role="radio" aria-checked="false" data-color="Camel">Camel</button>
+              <button class="swatch swatch--grey" type="button" role="radio" aria-checked="false" data-color="Grey">Grey</button>
+            </div>
+          </div>
+
+          <div class="option-row">
+            <label class="option-row__label" for="qty">Qty :</label>
+            <div class="qty">
+              <select id="qty" aria-label="Quantity">
+                <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+                <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn btn--dark btn--add" type="button" id="addToCart">Add to Cart&nbsp; $499</button>
+        </div>
+
+        <div class="detail__gallery">
+          <div class="gallery__main">
+            <img id="galleryMain" src="images/detail-main.jpg" alt="Grey upholstered armchair with a dark wooden frame in front of a blue abstract panel">
+            <div class="badge-recycled" aria-label="100% Recycled">
+              <svg viewBox="0 0 100 100" aria-hidden="true"><path id="scallop" fill="#F2B48C"/></svg>
+              <span><b>100%</b>Recycled</span>
+            </div>
+          </div>
+          <div class="gallery__thumbs">
+            <div class="thumbs" id="thumbs">
+              <button class="thumb is-active" type="button" aria-label="Show image 1"><img src="images/detail-main.jpg" alt=""></button>
+              <button class="thumb" type="button" aria-label="Show image 2"><img src="images/detail-main.jpg" alt=""></button>
+              <button class="thumb" type="button" aria-label="Show image 3"><img src="images/detail-main.jpg" alt=""></button>
+              <button class="thumb" type="button" aria-label="Show image 4"><img src="images/detail-main.jpg" alt=""></button>
+            </div>
+            <div class="gallery__arrows">
+              <button class="arrow-btn" type="button" id="thumbPrev" aria-label="Previous image"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+              <button class="arrow-btn" type="button" id="thumbNext" aria-label="Next image"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="tabs" role="tablist" aria-label="Product information" id="detailTabs">
+          <button class="tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-details" id="tab-details">Details</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-specs" id="tab-specs" tabindex="-1">Product Specs</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-reviews" id="tab-reviews" tabindex="-1">Reviews</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-warranty" id="tab-warranty" tabindex="-1">Warranty</button>
+        </div>
+        <div class="tab-panels">
+          <div class="tab-panel is-active" role="tabpanel" id="panel-details" aria-labelledby="tab-details">
+            <p>Designed for ultimate support and style, this chair features a sleek, modern design with a contoured seat and breathable fabric. Perfect for home or office use, it offers superior comfort with adjustable height and lumbar support.</p>
+            <p>Designed for ultimate support and style, this chair features a sleek, modern design with a contoured seat and breathable fabric. Perfect for home or office use, it offers superior comfort with adjustable height and lumbar support.</p>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-specs" aria-labelledby="tab-specs" hidden>
+            <p>Lorem Ipsum</p><p>Lorem Ipsum</p>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" hidden>
+            <p>Lorem Ipsum</p><p>Lorem Ipsum</p>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-warranty" aria-labelledby="tab-warranty" hidden>
+            <p>Lorem Ipsum</p><p>Lorem Ipsum</p>
+          </div>
+        </div>
+
+        <section class="more" aria-labelledby="moreTitle">
+          <h2 class="section-title section-title--sm" id="moreTitle">Other Products You may Like</h2>
+          <div class="grid-3">
+            <article class="card">
+              <a class="card__media" href="#/product" aria-label="Product Name"><img src="images/chair-wood.jpg" alt="Wooden chair beside a stone stool" style="--pos:91.5% 50%" loading="lazy"></a>
+              <h3 class="card__name">Product Name</h3><p class="card__price">Price</p>
+            </article>
+            <article class="card">
+              <a class="card__media" href="#/product" aria-label="Product Name"><img src="images/kitchen.jpg" alt="Two orange bar stools at a kitchen island" loading="lazy"></a>
+              <h3 class="card__name">Product Name</h3><p class="card__price">Price</p>
+            </article>
+            <article class="card">
+              <a class="card__media" href="#/product" aria-label="Product Name"><img src="images/chair-cream.jpg" alt="Cream stone-look chair" loading="lazy"></a>
+              <h3 class="card__name">Product Name</h3><p class="card__price">Price</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ===================== CHECKOUT ===================== -->
+    <section class="view" id="view-checkout" data-view="checkout" hidden>
+      <div class="container container--checkout">
+        <!--
+          ASSET NEEDED: images/checkout-banner.jpg (living room with the green armchair).
+          Until the file exists the banner shows a plain dark-green fallback colour.
+        -->
+        <div class="banner banner--checkout">
+          <img src="images/checkout-banner.jpg" alt="" aria-hidden="true" onerror="this.remove()">
+          <h1>Check Out</h1>
+        </div>
+
+        <div class="checkout">
+          <div class="checkout__main">
+            <div class="steps" role="tablist" aria-label="Checkout steps" id="steps">
+              <button class="step is-active" type="button" role="tab" aria-selected="true" data-step="1">1.Shipping Details</button>
+              <button class="step" type="button" role="tab" aria-selected="false" data-step="2" tabindex="-1">2.Payment&nbsp; Method</button>
+              <button class="step" type="button" role="tab" aria-selected="false" data-step="3" tabindex="-1">3.Finalize</button>
+            </div>
+
+            <form class="checkout-form" id="checkoutForm" novalidate>
+              <!-- Step 1 -->
+              <div class="step-panel is-active" data-panel="1">
+                <div class="form-grid">
+                  <input class="field" type="text" name="first" placeholder="First Name" aria-label="First Name" autocomplete="given-name">
+                  <input class="field" type="text" name="last" placeholder="Last Name" aria-label="Last Name" autocomplete="family-name">
+                  <input class="field field--full" type="text" name="street" placeholder="Street Address" aria-label="Street Address" autocomplete="street-address">
+                  <input class="field field--full" type="text" name="unit" placeholder="Unit" aria-label="Unit" autocomplete="address-line2">
+                  <input class="field" type="text" name="city" placeholder="City" aria-label="City" autocomplete="address-level2">
+                  <input class="field" type="text" name="state" placeholder="State" aria-label="State" autocomplete="address-level1">
+                  <input class="field" type="text" name="zip" placeholder="Zip Code" aria-label="Zip Code" autocomplete="postal-code" inputmode="numeric">
+                </div>
+              </div>
+              <!-- Step 2 (placeholder fields - not part of the supplied design) -->
+              <div class="step-panel" data-panel="2" hidden>
+                <div class="form-grid">
+                  <input class="field field--full" type="text" placeholder="Card Number" aria-label="Card Number" autocomplete="cc-number" inputmode="numeric">
+                  <input class="field field--full" type="text" placeholder="Name on Card" aria-label="Name on Card" autocomplete="cc-name">
+                  <input class="field" type="text" placeholder="MM / YY" aria-label="Expiry" autocomplete="cc-exp">
+                  <input class="field" type="text" placeholder="CVV" aria-label="CVV" autocomplete="cc-csc" inputmode="numeric">
+                </div>
+              </div>
+              <!-- Step 3 (placeholder - not part of the supplied design) -->
+              <div class="step-panel" data-panel="3" hidden>
+                <p class="finalize-note" id="finalizeNote">Review your order on the right, then place it.</p>
+                <button class="btn btn--dark" type="submit">Place Order</button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="summary" aria-label="Order">
+            <h2 class="summary__title">Cart Summary</h2>
+            <ul class="summary__items" id="summaryItems"></ul>
+            <h2 class="summary__title summary__title--sm">Order Summary</h2>
+            <dl class="totals">
+              <div><dt>SubTotal</dt><dd id="sumSub">$0.00</dd></div>
+              <div><dt>Taxes</dt><dd id="sumTax">$0.00</dd></div>
+              <div><dt>Shipping</dt><dd id="sumShip">$0.00</dd></div>
+              <div class="totals__grand"><dt>Total</dt><dd id="sumTotal">$0.00</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="site-footer__inner">
+      <div class="footer-grid">
+        <div class="footer-col footer-col--logo">
+          <a href="#/" aria-label="Furni home"><img src="images/logo-light.png" alt="furni" width="90" height="32"></a>
+        </div>
+        <nav class="footer-col" aria-label="More">
+          <h3>More</h3>
+          <ul><li><a href="#">Lorem Ipsum</a></li><li><a href="#">Lorem Ipsum</a></li><li><a href="#">Lorem Ipsum</a></li><li><a href="#">Lorem Ipsum</a></li></ul>
+        </nav>
+        <nav class="footer-col" aria-label="Collection">
+          <h3>Collection</h3>
+          <ul><li><a href="#">Lorem Ipsum</a></li><li><a href="#">Lorem Ipsum</a></li><li><a href="#">Lorem Ipsum</a></li><li><a href="#">Lorem Ipsum</a></li></ul>
+        </nav>
+        <nav class="footer-col" aria-label="About">
+          <h3>About</h3>
+          <ul><li><a href="#">Lorem Ipsum</a></li><li><a href="#">Lorem Ipsum</a></li><li><a href="#">Lorem Ipsum</a></li><li><a href="#">Lorem Ipsum</a></li></ul>
+        </nav>
+        <div class="footer-col footer-col--news">
+          <h3>Join&nbsp; Newsletter</h3>
+          <form class="newsletter" id="newsletter" novalidate>
+            <input type="email" placeholder="Add our email list" aria-label="Email address" required>
+            <button class="btn btn--light" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Submit</span></button>
+          </form>
+        </div>
+      </div>
+      <p class="copyright">Copyright&nbsp; Furni&nbsp; LLC 2025</p>
+    </div>
+  </footer>
+
+  <!-- ===================== CART MODAL ===================== -->
+  <div class="modal" id="cartModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <header class="modal__head">
+        <h2 id="cartTitle">Cart</h2>
+        <button class="modal__close" type="button" data-close aria-label="Close cart"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <ul class="cart-items" id="cartItems"></ul>
+      <p class="cart-empty" id="cartEmpty" hidden>Your cart is empty.</p>
+      <div class="cart-sub"><span>Sub Total</span><strong id="cartSub">$0.00</strong></div>
+      <input class="field field--coupon" type="text" id="coupon" placeholder="Coupon Code" aria-label="Coupon Code">
+      <button class="btn btn--dark btn--block" type="button" id="toCheckout">Proceed to Checkout <span aria-hidden="true">&rarr;</span></button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
